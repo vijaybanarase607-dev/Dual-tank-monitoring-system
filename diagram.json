@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "author": "Dual Water Tank Monitor",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "led2",
+      "top": -315,
+      "left": -199,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "tank2",
+      "top": -325,
+      "left": 99,
+      "attrs": { "distance": "9" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label3",
+      "top": -362,
+      "left": -209,
+      "attrs": { "text": "Tank 2", "size": "16" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label4",
+      "top": -362,
+      "left": 153,
+      "attrs": { "text": "Tank 2", "size": "16" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2R",
+      "top": -200,
+      "left": -250,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2G",
+      "top": -200,
+      "left": -212,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2B",
+      "top": -200,
+      "left": -174,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "led1",
+      "top": -315,
+      "left": -36,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "tank1",
+      "top": -334.5,
+      "left": 437.5,
+      "attrs": { "distance": "4" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label10",
+      "top": -362,
+      "left": -46,
+      "attrs": { "text": "Tank 1", "size": "16" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label11",
+      "top": -362,
+      "left": 364,
+      "attrs": { "text": "Tank 1", "size": "16" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1R",
+      "top": -200,
+      "left": -87,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1G",
+      "top": -200,
+      "left": -49,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1B",
+      "top": -200,
+      "left": -11,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "alarm",
+      "top": 319.2,
+      "left": 405,
+      "rotate": 180,
+      "attrs": { "volume": "0.2" }
+    }
+  ],
+  "connections": [
+    [ "led2:R", "r2R:1", "red", [ "v14", "*", "v-12" ] ],
+    [ "r2R:2", "uno:11", "red", [ "v84", "*", "v-10" ] ],
+    [ "led2:G", "r2G:1", "green", [ "v29", "*", "v-12" ] ],
+    [ "r2G:2", "uno:12", "green", [ "v146", "h317.15" ] ],
+    [ "led2:B", "r2B:1", "blue", [ "v14", "*", "v-12" ] ],
+    [ "r2B:2", "uno:13", "blue", [ "v126.8", "h269.65" ] ],
+    [ "led2:COM", "uno:GND.1", "black", [ "v42", "h-29", "v171", "h325.5" ] ],
+    [ "tank2:TRIG", "uno:4", "orange", [ "v65", "*", "v-12" ] ],
+    [ "tank2:ECHO", "uno:5", "purple", [ "v201.7", "h17.7" ] ],
+    [ "led1:R", "r1R:1", "red", [ "v14", "*", "v-12" ] ],
+    [ "r1R:2", "uno:8", "red", [ "v107.6", "h230.65" ] ],
+    [ "led1:G", "r1G:1", "green", [ "v29", "*", "v-12" ] ],
+    [ "r1G:2", "uno:9", "green", [ "v98", "h182.65" ] ],
+    [ "led1:B", "r1B:1", "blue", [ "v14", "*", "v-12" ] ],
+    [ "r1B:2", "uno:10", "blue", [ "v78.8", "h135.15" ] ],
+    [ "led1:COM", "uno:GND.1", "black", [ "v42", "h-29", "v142.2", "h162.5" ] ],
+    [ "tank1:TRIG", "uno:2", "orange", [ "v103", "*", "v-12" ] ],
+    [ "tank1:ECHO", "uno:3", "purple", [ "v211.2", "h-301.8" ] ],
+    [ "tank2:VCC", "tank1:VCC", "red", [ "v48.1", "h338.5" ] ],
+    [ "tank2:GND", "tank1:GND", "black", [ "v28.9", "h338.5" ] ],
+    [ "tank1:VCC", "uno:5V", "red", [ "v12", "h150", "v438", "*", "v45" ] ],
+    [ "tank1:GND", "uno:GND.2", "black", [ "v25", "h103", "v414", "*", "v34" ] ],
+    [ "alarm:2", "uno:A0", "gold", [ "v52", "*", "v15" ] ],
+    [ "alarm:1", "uno:GND.3", "black", [ "v65", "*", "v26" ] ]
+  ],
+  "dependencies": {}
+}
