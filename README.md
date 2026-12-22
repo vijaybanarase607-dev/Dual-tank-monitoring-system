@@ -2,7 +2,8 @@
 
 An Arduino Uno–based prototype that independently monitors the water level of two tanks using non-contact **HC-SR04** ultrasonic sensors, indicates each tank's status on its own **common-cathode RGB LED**, triggers a **buzzer alarm** on low or invalid readings, and logs live measurements over Serial.
 
-> **B.Tech ECE Mini-Project (III Semester)** · TGPCET, Nagpur (RTMNU) · Session 2026-27
+> **B.Tech ECE Mini-Project (III Semester)** · TGPCET, Nagpur (RTMNU) · Session 2026-27  
+> 📄 **Full Documentation**: [Project Synopsis (PDF)](assets/Dual_Water_Tank_Synopsis.pdf)
 
 ![Prototype Setup](assets/image-of-project.jpeg)
 
@@ -150,14 +151,14 @@ Each HC-SR04 sensor is mounted above the water surface facing downward, so a **s
 
 ```text
 Dual-tank-monitoring-system/
-├── README.md                                  # Project documentation
-├── sketch.ino                                 # Arduino Uno dual-tank monitoring sketch
-├── diagram.json                               # Wokwi circuit schematic & wiring
-├── wokwi-project.txt                          # Wokwi project reference link
+├── README.md                         # Project documentation
+├── sketch.ino                        # Arduino Uno dual-tank monitoring sketch
+├── diagram.json                      # Wokwi circuit schematic & wiring
+├── wokwi-project.txt                 # Wokwi project reference link
 └── assets/
-    ├── design-with-ideal.png                  # Wokwi diagram editor screenshot
-    ├── image-of-project.jpeg                  # Physical prototype photograph
-    └── Dual_Water_Tank_Synopsis_Fixed_v4.pdf  # Full 13-page mini-project synopsis
+    ├── design-with-ideal.png         # Wokwi diagram editor screenshot
+    ├── image-of-project.jpeg         # Physical prototype photograph
+    └── Dual_Water_Tank_Synopsis.pdf  # Full 13-page mini-project synopsis
 ```
 
 ---
@@ -172,10 +173,10 @@ Dual-tank-monitoring-system/
 
 ## 👥 Project Team
 
-- **Yashvant Ramesh Rathod**
+- **Yashvant Ramesh Rathod** — [GitHub (`@yashvantr768-coder`)](https://github.com/yashvantr768-coder)
 - **Vijay Bandu Banarase**
 - **Tejas Rajesh Bargat**
-- **Pratik Devrao Mahajan**
+- **Pratik Devrao Mahajan** — [GitHub (`@mahajanpratik2007-del`)](https://github.com/mahajanpratik2007-del)
 - **Sahebrao Datta Salgar**
 
 **Guide**: Prof. Mayuri Harde  
